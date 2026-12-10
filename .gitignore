@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.sqlite3
+.venv/
+build/
+dist/
+*.egg-info/
+_buildcheck/
+arcgis_pro_addin/bin/
+arcgis_pro_addin/obj/
+*.tmp
+.DS_Store
+Thumbs.db

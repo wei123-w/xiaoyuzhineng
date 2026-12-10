@@ -1,0 +1,55 @@
+<ArcGIS defaultAssembly="XiaoYuGIS.AddIn.dll" defaultNamespace="XiaoYuGIS.AddIn"
+        xmlns="http://schemas.esri.com/DADF/Registry"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://schemas.esri.com/DADF/Registry file:///E:/arcgis%20por/bin/ArcGIS.Desktop.Framework.xsd">
+  <AddInInfo id="{9c55a183-2c7c-4c9c-87bf-9706b2a4a161}" version="1.23.0" desktopVersion="3.4.55405">
+    <Name>小鱼智能 GIS 助手</Name>
+    <Description>连接小鱼智能桌面端，支持对话、共享 ArcPy 脚本、工程上下文同步及经过用户确认的地图、图层和布局操作。</Description>
+    <Image>Images\XiaoYu.png</Image>
+    <Author>小鱼智能</Author>
+    <Company>小鱼智能</Company>
+    <Date>2026</Date>
+    <Subject>GIS AI Assistant</Subject>
+  </AddInInfo>
+  <modules>
+    <insertModule id="XiaoYuGIS_Module" className="Module1" autoLoad="true" caption="小鱼智能">
+      <controls>
+        <button id="XiaoYuGIS_ShowPane" caption="小鱼助手" keytip="XH" className="ShowDockPaneButton" loadOnClick="false" disableIfBusy="false" smallImage="Images\XiaoYu.png" largeImage="Images\XiaoYu.png" />
+        <button id="XiaoYuGIS_NewChat" caption="新对话" keytip="XD" className="NewChatButton" loadOnClick="true" disableIfBusy="false" smallImage="Images\XiaoYu.png" largeImage="Images\XiaoYu.png" />
+        <button id="XiaoYuGIS_Agents" caption="智能体" keytip="ZT" className="AgentButton" loadOnClick="true" disableIfBusy="false" smallImage="Images\XiaoYu.png" largeImage="Images\XiaoYu.png" />
+        <button id="XiaoYuGIS_Tools" caption="工具箱" keytip="GJ" className="ToolboxButton" loadOnClick="true" disableIfBusy="false" smallImage="Images\XiaoYu.png" largeImage="Images\XiaoYu.png" />
+        <button id="XiaoYuGIS_Workflows" caption="工作流" keytip="GZ" className="WorkflowButton" loadOnClick="true" disableIfBusy="false" smallImage="Images\XiaoYu.png" largeImage="Images\XiaoYu.png" />
+        <button id="XiaoYuGIS_Knowledge" caption="知识库" keytip="ZS" className="KnowledgeButton" loadOnClick="true" disableIfBusy="false" smallImage="Images\XiaoYu.png" largeImage="Images\XiaoYu.png" />
+        <button id="XiaoYuGIS_Python" caption="Python 脚本" keytip="PY" className="PythonButton" loadOnClick="true" disableIfBusy="false" smallImage="Images\XiaoYu.png" largeImage="Images\XiaoYu.png" />
+        <button id="XiaoYuGIS_History" caption="任务历史" keytip="LS" className="HistoryButton" loadOnClick="true" disableIfBusy="false" smallImage="Images\XiaoYu.png" largeImage="Images\XiaoYu.png" />
+        <button id="XiaoYuGIS_Models" caption="模型设置" keytip="MX" className="ModelSettingsButton" loadOnClick="true" disableIfBusy="false" smallImage="Images\XiaoYu.png" largeImage="Images\XiaoYu.png" />
+        <button id="XiaoYuGIS_Settings" caption="插件设置" keytip="SZ" className="PluginSettingsButton" loadOnClick="true" disableIfBusy="false" smallImage="Images\XiaoYu.png" largeImage="Images\XiaoYu.png" />
+      </controls>
+      <tabs>
+        <tab id="XiaoYuGIS_Tab" caption="智能助手" keytip="XY">
+          <group refID="XiaoYuGIS_Group" />
+        </tab>
+      </tabs>
+      <groups>
+        <group id="XiaoYuGIS_Group" caption="小鱼智能" keytip="XY">
+          <button refID="XiaoYuGIS_ShowPane" size="large"/>
+          <button refID="XiaoYuGIS_NewChat" size="large"/>
+          <button refID="XiaoYuGIS_Agents" size="large"/>
+          <button refID="XiaoYuGIS_Tools" size="large"/>
+          <button refID="XiaoYuGIS_Workflows" size="large"/>
+          <button refID="XiaoYuGIS_Knowledge" size="large"/>
+          <button refID="XiaoYuGIS_Python" size="large"/>
+          <button refID="XiaoYuGIS_History" size="large"/>
+          <button refID="XiaoYuGIS_Models" size="large"/>
+          <button refID="XiaoYuGIS_Settings" size="large"/>
+        </group>
+      </groups>
+      <dockPanes>
+        <dockPane id="XiaoYuGIS_RightDockPane" className="XiaoYuPaneViewModel" caption="小鱼智能 GIS 助手" dock="right">
+          <content className="XiaoYuPaneView" />
+        </dockPane>
+      </dockPanes>
+    </insertModule>
+  </modules>
+</ArcGIS>
+

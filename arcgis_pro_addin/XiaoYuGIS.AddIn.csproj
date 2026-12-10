@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>XiaoYuGIS.AddIn</AssemblyName>
+    <RootNamespace>XiaoYuGIS.AddIn</RootNamespace>
+    <ArcGisProDir Condition="'$(ArcGisProDir)' == ''">E:\arcgis por</ArcGisProDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="ArcGIS.Desktop.Framework"><HintPath>$(ArcGisProDir)\bin\ArcGIS.Desktop.Framework.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ArcGIS.Desktop.Mapping"><HintPath>$(ArcGisProDir)\bin\Extensions\Mapping\ArcGIS.Desktop.Mapping.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ArcGIS.Desktop.Core"><HintPath>$(ArcGisProDir)\bin\Extensions\Core\ArcGIS.Desktop.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ArcGIS.Desktop.Catalog"><HintPath>$(ArcGisProDir)\bin\Extensions\Catalog\ArcGIS.Desktop.Catalog.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ArcGIS.Desktop.Layouts"><HintPath>$(ArcGisProDir)\bin\Extensions\Layout\ArcGIS.Desktop.Layouts.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ArcGIS.Core"><HintPath>$(ArcGisProDir)\bin\ArcGIS.Core.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <ItemGroup><Resource Include="Images\XiaoYu.png" /><Resource Include="Images\HeroBanner.png" /></ItemGroup>
+</Project>
