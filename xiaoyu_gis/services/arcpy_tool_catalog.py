@@ -61,9 +61,11 @@ class ArcPyToolCatalog:
             raise RuntimeError("尚未配置 ArcGIS Pro 的 ArcPy Python 环境。")
         env = os.environ.copy()
         env["PYTHONIOENCODING"] = "utf-8"
+        creation_flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
         result = subprocess.run(
             [self.python_executable, "-c", script, *args], capture_output=True,
             text=True, encoding="utf-8", errors="replace", timeout=timeout, env=env,
+            creationflags=creation_flags,
         )
         output = result.stdout.strip().splitlines()
         if result.returncode != 0 or not output:

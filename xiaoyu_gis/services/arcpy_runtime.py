@@ -122,8 +122,9 @@ class ArcPyRuntime:
         if not executable or not Path(executable).is_file():
             return RuntimeInfo(False, message="所选路径不是有效的 Python 解释器文件。")
         try:
+            creation_flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
             result = subprocess.run([executable, "-c", "import arcpy; print(arcpy.GetInstallInfo().get('Version','未知版本'))"],
-                                    capture_output=True, text=True, timeout=25)
+                                    capture_output=True, text=True, timeout=25, creationflags=creation_flags)
             if result.returncode != 0:
                 detail = (result.stderr or result.stdout).strip().splitlines()
                 return RuntimeInfo(False, message="该解释器无法导入 ArcPy。" + (f" {detail[-1]}" if detail else ""))

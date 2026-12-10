@@ -42,7 +42,8 @@ class _ScriptWorker(QThread):
                 stream.write(self.code)
                 script_path = stream.name
             self.process = subprocess.Popen([self.executable, "-u", script_path], stdout=subprocess.PIPE,
-                                            stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
+                                            stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace",
+                                            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
             lines = queue.Queue()
             reader = threading.Thread(target=self._read_output, args=(lines,), daemon=True)
             reader.start()
@@ -90,7 +91,8 @@ class _ScriptWorker(QThread):
         if os.name == "nt":
             try:
                 subprocess.Popen(["taskkill", "/PID", str(self.process.pid), "/T", "/F"],
-                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
             except OSError:
                 self.process.kill()
         else:
